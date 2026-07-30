@@ -1,0 +1,117 @@
+/* ==========================================================================
+   base.css — Tokens de diseño, web-decidata.com.ar
+   Fase 0: solo custom properties. Nada de layout ni componentes acá.
+   Fuente de los HEX: docs/guia-lineas-esteticas.md — no inventar ni redondear.
+   Convención de nombres: --{linea}-{paleta}-{rol}
+   Roles: fondo, texto, acento (principal), acento-2, acento-3 (si la línea
+   tiene más de un color de acento; ver comentario con el nombre real de la
+   guía al lado de cada variable).
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. CLÁSICO ---------- */
+  /* Paleta A — Marfil & Oro */
+  --clasico-a-fondo: #FBF9F4;
+  --clasico-a-texto: #2A2724;
+  --clasico-a-acento: #B08D4F;   /* dorado */
+  --clasico-a-acento-2: #E8DFC8; /* champán */
+
+  /* Paleta B — Marfil & Plata */
+  --clasico-b-fondo: #F6F4F1;
+  --clasico-b-texto: #26262A;
+  --clasico-b-acento: #B8B4A9;   /* plata envejecida */
+  --clasico-b-acento-2: #EDE7DA; /* champán pálido */
+
+  /* ---------- 2. BOTÁNICA ---------- */
+  /* Paleta A — Eucalipto */
+  --botanica-a-fondo: #F7F5EF;
+  --botanica-a-texto: #3B4A2E;
+  --botanica-a-acento: #6B8557;   /* verde eucalipto medio */
+  --botanica-a-acento-2: #9CB386; /* verde eucalipto claro */
+  --botanica-a-acento-3: #B8862E; /* dorado mínimo, solo iconitos chicos — nunca fondo ni texto */
+
+  /* Paleta B — Botella */
+  --botanica-b-fondo: #F5F3EC;
+  --botanica-b-texto: #2E3B24;
+  --botanica-b-acento: #546B44;   /* verde botella */
+  --botanica-b-acento-2: #7E9468; /* verde botella claro */
+  --botanica-b-acento-3: #B8862E; /* dorado mínimo, mismo criterio */
+
+  /* ---------- 3. RÚSTICO ---------- */
+  /* Paleta A — Arena & Barro (default al abrir el mockup) */
+  --rustico-a-fondo: #EFE4D3;
+  --rustico-a-texto: #40352A;
+  --rustico-a-acento: #A1683F;    /* barro/arcilla */
+  --rustico-a-acento-2: #D8C4A0;  /* arena */
+  --rustico-a-acento-3: #6E5A3F;  /* marrón macramé */
+
+  /* Paleta B — Terracota & Ocre */
+  --rustico-b-fondo: #F3E9DC;
+  --rustico-b-texto: #4A3C2E;
+  --rustico-b-acento: #B5651D;    /* terracota/ocre quemado */
+  --rustico-b-acento-2: #C9A227;  /* ocre dorado */
+  --rustico-b-acento-3: #8B6F47;  /* cuero */
+
+  /* ---------- 4. MINIMALISTA ---------- */
+  /* Paleta A — Crudo & Menta (acento frío) */
+  --minimalista-a-fondo: #F5F2EC;
+  --minimalista-a-texto: #4A4A46; /* carbón suave, no negro */
+  --minimalista-a-acento: #A9C4A0; /* menta */
+
+  /* Paleta B — Crudo & Lavanda (acento cálido) */
+  --minimalista-b-fondo: #F5F2EC;
+  --minimalista-b-texto: #4A4A46; /* carbón suave, no negro */
+  --minimalista-b-acento: #C7BEE0; /* lavanda */
+
+  /* ---------- Tipografías ---------- */
+  /* Clásico */
+  --clasico-t1-display: 'Playfair Display', serif;
+  --clasico-t1-acento: 'Parisienne', cursive;
+  --clasico-t1-texto: 'EB Garamond', serif;
+  --clasico-t2-display: 'Cormorant Garamond', serif;
+  --clasico-t2-texto: 'Jost', sans-serif;
+
+  /* Botánica */
+  --botanica-t1-display: 'Parisienne', cursive;
+  --botanica-t1-apoyo: 'Cormorant Garamond', serif;
+  --botanica-t1-texto: 'Lora', serif;
+  --botanica-t2-display: 'Fraunces', serif;
+  --botanica-t2-texto: 'Jost', sans-serif;
+
+  /* Rústico */
+  --rustico-t1-display: 'Caveat', cursive;
+  --rustico-t1-texto: 'Lora', serif;
+  --rustico-t2-display: 'Fraunces', serif;
+  --rustico-t2-texto: 'Jost', sans-serif;
+
+  /* Minimalista */
+  --minimalista-t1-display: 'Cormorant Garamond', serif;
+  --minimalista-t1-texto: 'Jost', sans-serif;
+  --minimalista-t2-display: 'Space Grotesk', sans-serif;
+  --minimalista-t2-texto: 'Space Grotesk', sans-serif;
+
+  /* ---------- Identidad propia de decidata ----------
+     No confundir con las 4 líneas de arriba (esas son para las invitaciones
+     de cliente). Esto es la marca del sitio propio: títulos y nav.
+     Ver skill web-decidata-sitio → references/identidad-decidata.md. */
+  --font-decidata: 'Flatory Sans', 'Sora', -apple-system, sans-serif;
+}
+
+/* Flatory Sans (Jipatype) es de uso personal gratuito — hace falta comprar
+   la licencia comercial en jipatype.com antes de subir esto a producción.
+   Hasta entonces, --font-decidata cae a 'Sora' (Google Fonts, licencia libre).
+@font-face {
+  font-family: 'Flatory Sans';
+  src: url('/assets/fonts/FlatorySans-Regular.woff2') format('woff2');
+  font-weight: 400;
+}
+*/
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

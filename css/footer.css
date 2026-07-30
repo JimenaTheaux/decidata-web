@@ -1,0 +1,27 @@
+/* ==========================================================================
+   footer.css — Fase 4: footer con logo + derechos reservados.
+   El archivo entregado (assets/logo/decidata-web-negro.png) es negro;
+   se invierte a blanco por CSS para que se lea sobre el fondo oscuro.
+   ========================================================================== */
+
+.site-footer {
+  background: #2b2a28;
+  color: #f7f3ec;
+  text-align: center;
+  padding: 32px 24px;
+}
+.footer-logo {
+  /* El archivo es un lockup cuadrado (ícono + wordmark apilados), no un
+     logo horizontal angosto — necesita más alto que un logo de una sola
+     línea para que "deciDATAweb" se siga leyendo. */
+  height: 76px;
+  opacity: 0.9;
+  filter: brightness(0) invert(1);
+}
+.site-footer p {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  opacity: 0.65;
+  margin: 0;
+}

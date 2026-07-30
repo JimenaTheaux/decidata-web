@@ -1,0 +1,220 @@
+/* ==========================================================================
+   planes.css — Fase 3: sección de planes (4 cards) debajo del explorador.
+   Precios y alcance: fuente única references/planes-y-alcance.md
+   (skill invitaciones-digitales) — no editar montos/plazos acá a mano.
+   ========================================================================== */
+
+.planes {
+  max-width: 1280px;
+  margin: 88px auto 0;
+  padding: 0 16px 64px;
+}
+
+.planes-intro {
+  max-width: 640px;
+  margin: 0 auto 44px;
+  text-align: center;
+  color: #4a4842;
+}
+.planes-intro h2 {
+  font-family: var(--font-decidata);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 8px;
+}
+.planes-intro p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.planes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media (min-width: 720px) {
+  .planes-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+  .planes-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+}
+
+.plan-card {
+  --plan-y: 0px;
+  background: #fffdfa;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  padding: 30px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 18px 34px -28px rgba(0, 0, 0, 0.3);
+  position: relative;
+  transform: translateY(var(--plan-y));
+  transition: transform 200ms ease, box-shadow 200ms ease, opacity 300ms ease-out, translate 300ms ease-out;
+}
+.plan-card:hover {
+  --plan-y: -4px;
+  box-shadow: 0 22px 40px -22px rgba(0, 0, 0, 0.38);
+}
+
+.plan-card.reveal-init {
+  opacity: 0;
+  translate: 0 12px;
+}
+.plan-card.reveal-init.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.plan-destacado {
+  border-color: #2b2a28;
+  box-shadow: 0 24px 46px -24px rgba(0, 0, 0, 0.4);
+}
+@media (min-width: 1100px) {
+  .plan-destacado { --plan-y: -10px; }
+  .plan-destacado:hover { --plan-y: -14px; }
+}
+
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2b2a28;
+  color: #f7f3ec;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.plan-nombre {
+  font-family: var(--font-decidata);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 4px 0 0;
+  color: #2b2a28;
+}
+.plan-tagline {
+  font-size: 0.7rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+  margin: 0;
+}
+
+.plan-precio {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 2px;
+}
+.plan-precio-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #2b2a28;
+}
+.plan-precio-usd {
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.plan-incluye {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.plan-incluye li {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  padding-left: 20px;
+  position: relative;
+  color: #4a4842;
+  opacity: 0.9;
+}
+.plan-incluye li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.66rem;
+  opacity: 0.55;
+}
+.plan-incluye li.plan-item-fuerte { font-weight: 500; opacity: 1; }
+
+.plan-no-incluye {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  opacity: 0.5;
+  margin: 0;
+}
+
+.plan-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+.plan-meta span {
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.planes-addons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 44px auto 0;
+  max-width: 820px;
+}
+@media (min-width: 640px) {
+  .planes-addons { grid-template-columns: 1fr 1fr; }
+}
+.addon {
+  background: rgba(0, 0, 0, 0.035);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+.addon h4 {
+  font-family: var(--font-decidata);
+  font-size: 0.92rem;
+  margin: 0 0 6px;
+  color: #2b2a28;
+}
+.addon p {
+  font-size: 0.74rem;
+  line-height: 1.55;
+  opacity: 0.7;
+  margin: 0 0 8px;
+}
+.addon-precio {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #2b2a28;
+}
+
+.planes-nota {
+  max-width: 640px;
+  margin: 32px auto 0;
+  text-align: center;
+  font-size: 0.64rem;
+  line-height: 1.7;
+  opacity: 0.5;
+}

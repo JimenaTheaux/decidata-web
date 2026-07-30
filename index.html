@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>decidata — invitaciones digitales de casamiento</title>
+  <meta name="description" content="Invitaciones digitales de casamiento en 4 líneas estéticas — Clásico, Botánica, Rústico y Minimalista. Explorá los mockups y elegí tu plan.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://web-decidata.com.ar/">
+  <meta property="og:title" content="decidata — invitaciones digitales de casamiento">
+  <meta property="og:description" content="4 líneas estéticas, a tu medida. Explorá los mockups y elegí tu plan.">
+  <meta property="og:image" content="https://web-decidata.com.ar/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&family=Parisienne&family=EB+Garamond:ital@0;1&family=Lora:ital@0;1&family=Fraunces:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;600&family=Space+Grotesk:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/mockups.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/funcionalidades.css">
+  <link rel="stylesheet" href="css/planes.css">
+  <link rel="stylesheet" href="css/contacto.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/identidad.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#inicio" class="site-logo">
+        <img src="assets/logo/decidata-web-negro.png" alt="decidata">
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-principal">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Abrir menú</span>
+      </button>
+
+      <nav class="site-nav" id="nav-principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li class="nav-dropdown">
+            <button type="button" class="nav-dropdown-btn" aria-expanded="false">Invitaciones</button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="#lineas" data-linea="clasico">Clásico</a></li>
+              <li><a href="#lineas" data-linea="botanica">Botánica</a></li>
+              <li><a href="#lineas" data-linea="rustico">Rústico</a></li>
+              <li><a href="#lineas" data-linea="minimalista">Minimalista</a></li>
+            </ul>
+          </li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-fondo" aria-hidden="true"></div>
+    <div class="hero-contenido">
+      <p class="hero-kicker">
+        <svg class="hero-kicker-flor" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22Q9 12 13 4Q15 13 12 22Z"/>
+          <path d="M12 22Q11 11 18 5Q19 14 12 22Z"/>
+          <path d="M12 22Q14 13 21 9Q21 17 12 22Z"/>
+          <path d="M12 22Q16 16 22.5 14Q21 20 12 22Z"/>
+        </svg>
+        decidata
+        <svg class="hero-kicker-flor hero-kicker-flor--mirror" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22Q9 12 13 4Q15 13 12 22Z"/>
+          <path d="M12 22Q11 11 18 5Q19 14 12 22Z"/>
+          <path d="M12 22Q14 13 21 9Q21 17 12 22Z"/>
+          <path d="M12 22Q16 16 22.5 14Q21 20 12 22Z"/>
+        </svg>
+      </p>
+      <h1>Invitaciones digitales para bodas</h1>
+      <p class="hero-bajada">Diseño a medida, RSVP, música y ubicación — todo en una landing que tus invitados abren directo desde el WhatsApp.</p>
+      <a href="#lineas" class="hero-cta">Ver invitaciones</a>
+    </div>
+  </section>
+
+  <section class="como-funciona" id="como-funciona" aria-label="Cómo funciona">
+    <p class="como-funciona-kicker">Cómo funciona</p>
+    <ol class="como-funciona-lista">
+      <li>
+        <span class="como-funciona-num">1</span>
+        <p>Elegí tu línea</p>
+      </li>
+      <li>
+        <span class="como-funciona-num">2</span>
+        <p>Ajustá paleta y tipografía</p>
+      </li>
+      <li>
+        <span class="como-funciona-num">3</span>
+        <p>Elegí tu plan</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="lineas" aria-label="Explorador de líneas estéticas">
+  <div class="catalogo-intro">
+    <h1>Explorá las 4 líneas estéticas</h1>
+    <p>Tocá un teléfono para ampliarlo y probar sus combinaciones de paleta y tipografía.<p></p>
+  </div>
+
+  <div class="catalogo-grid">
+
+    <!-- ============ 1. CLÁSICO ============ -->
+    <div class="telefono-wrap">
+      <div class="telefono-escala">
+      <div class="telefono-frame" tabindex="-1">
+        <div class="btn btn-accion"></div>
+        <div class="btn btn-vol-up"></div>
+        <div class="btn btn-vol-down"></div>
+        <div class="btn btn-power"></div>
+        <div class="telefono-screen linea-clasico paleta-a tipografia-1">
+          <div class="telefono-island"></div>
+          <div class="telefono-home"></div>
+
+          <section class="m-hero">
+            <div class="m-hero-foto-cont">
+              <div class="m-hero-borde"></div>
+              <div class="m-hero-foto"><img src="assets/img/mockups/clasico/inicio.jpg" alt=""></div>
+            </div>
+            <div class="m-hero-texto">
+              <p class="m-anuncio">¡Nos casamos!</p>
+              <p class="m-nombres">Valentina &amp; Tomás</p>
+              <p class="m-fecha-mini">Sábado 21 · Noviembre · 2026</p>
+            </div>
+          </section>
+
+          <section class="m-countdown" data-fecha="2026-11-21T18:00:00">
+            <div class="u"><span class="n">115</span><span class="l">días</span></div>
+            <div class="u"><span class="n">08</span><span class="l">hs</span></div>
+            <div class="u"><span class="n">45</span><span class="l">min</span></div>
+          </section>
+
+          <section class="m-cuando-donde">
+            <p class="m-seccion-kicker">Cuándo y dónde</p>
+            <p class="m-cuando-donde-lugar">Estancia La Elena<br>Cañuelas, Buenos Aires</p>
+            <span class="m-btn-fantasma">¿Cómo llegar?</span>
+          </section>
+
+          <section class="m-galeria">
+            <div class="f lat"><img src="assets/img/mockups/clasico/galeria-1.jpg" alt=""></div>
+            <div class="f cen"><img src="assets/img/mockups/clasico/galeria-2.jpg" alt=""></div>
+            <div class="f lat"><img src="assets/img/mockups/clasico/galeria-3.jpg" alt=""></div>
+          </section>
+
+        </div>
+      </div>
+      </div>
+
+      <div class="m-toggles">
+        <div class="m-toggle-grupo" role="group" aria-label="Paleta">
+          <button type="button" class="m-toggle-btn is-activo" data-toggle="paleta" data-valor="a" aria-pressed="true">Paleta A</button>
+          <button type="button" class="m-toggle-btn" data-toggle="paleta" data-valor="b" aria-pressed="false">Paleta B</button>
+        </div>
+        <div class="m-toggle-grupo" role="group" aria-label="Tipografía">
+          <button type="button" class="m-toggle-btn is-activo" data-toggle="tipografia" data-valor="1" aria-pressed="true">Tipografía 1</button>
+          <button type="button" class="m-toggle-btn" data-toggle="tipografia" data-valor="2" aria-pressed="false">Tipografía 2</button>
+        </div>
+      </div>
+
+      <p class="telefono-label"><strong>Clásico</strong><span class="telefono-label-estado">Paleta A · Tipografía 1</span></p>
+    </div>
+
+    <!-- ============ 2. BOTÁNICA ============ -->
+    <div class="telefono-wrap">
+      <div class="telefono-escala">
+      <div class="telefono-frame" tabindex="-1">
+        <div class="btn btn-accion"></div>
+        <div class="btn btn-vol-up"></div>
+        <div class="btn btn-vol-down"></div>
+        <div class="btn btn-power"></div>
+        <div class="telefono-screen linea-botanica paleta-a tipografia-1">
+          <div class="telefono-island"></div>
+          <div class="telefono-home"></div>
+
+          <section class="m-hero m-hero--sinfoto">
+            <div class="m-hero-fondo-botanico">
+              <svg class="m-eucalipto-completo" viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <ellipse cx="256" cy="18" rx="13" ry="30" style="fill:var(--_acento-2)" opacity=".85" transform="rotate(35 256 18)"/>
+                <ellipse cx="228" cy="42" rx="11" ry="26" style="fill:var(--_acento)" opacity=".8" transform="rotate(30 228 42)"/>
+                <ellipse cx="198" cy="20" rx="10" ry="24" style="fill:var(--_acento-3)" opacity=".55" transform="rotate(48 198 20)"/>
+                <ellipse cx="46" cy="196" rx="12" ry="28" style="fill:var(--_acento)" opacity=".8" transform="rotate(-142 46 196)"/>
+                <ellipse cx="76" cy="204" rx="10" ry="24" style="fill:var(--_acento-2)" opacity=".7" transform="rotate(-150 76 204)"/>
+                <ellipse cx="18" cy="168" rx="9" ry="22" style="fill:var(--_acento-3)" opacity=".5" transform="rotate(-128 18 168)"/>
+              </svg>
+              <p class="m-nombres-grandes">Sofía &amp; Emilia</p>
+            </div>
+            <div class="m-hero-texto">
+              <div class="m-monograma-cont">
+                <p class="m-monograma">S &amp; E</p>
+                <svg class="m-anillos-icono" viewBox="0 0 28 14" aria-hidden="true">
+                  <circle cx="10" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="18" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <p class="m-anuncio">¡Nos casamos!</p>
+              <p class="m-fecha-mini">Domingo 14 · Marzo · 2027</p>
+            </div>
+          </section>
+
+          <section class="m-countdown" data-fecha="2027-03-14T18:00:00">
+            <div class="u">
+              <svg class="icono-flor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/></svg>
+              <span class="n">115</span><span class="l">días</span>
+            </div>
+            <div class="u">
+              <svg class="icono-flor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/></svg>
+              <span class="n">08</span><span class="l">hs</span>
+            </div>
+            <div class="u">
+              <svg class="icono-flor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/></svg>
+              <span class="n">45</span><span class="l">min</span>
+            </div>
+          </section>
+
+          <section class="m-galeria">
+            <div class="col">
+              <div class="f r45"><img src="assets/img/mockups/botanica/galeria-1.jpg" alt=""></div>
+              <div class="f r11"><img src="assets/img/mockups/botanica/galeria-2.jpg" alt=""></div>
+            </div>
+            <div class="col col-2">
+              <div class="f r11"><img src="assets/img/mockups/botanica/galeria-3.jpg" alt=""></div>
+              <div class="f r45"><img src="assets/img/mockups/botanica/galeria-4.jpg" alt=""></div>
+            </div>
+          </section>
+
+          <section class="m-rsvp">
+            <p class="m-seccion-kicker">Confirmá tu asistencia</p>
+            <div class="m-rsvp-form">
+              <span class="m-rsvp-campo">Nombre y apellido</span>
+              <div class="m-rsvp-opciones">
+                <span class="m-rsvp-pill is-activo">Sí, asisto</span>
+                <span class="m-rsvp-pill">No puedo</span>
+              </div>
+              <span class="m-btn-fantasma">Confirmar</span>
+            </div>
+          </section>
+
+        </div>
+      </div>
+      </div>
+
+      <div class="m-toggles">
+        <div class="m-toggle-grupo" role="group" aria-label="Paleta">
+          <button type="button" class="m-toggle-btn is-activo" data-toggle="paleta" data-valor="a" aria-pressed="true">Paleta A</button>
+          <button type="button" class="m-toggle-btn" data-toggle="paleta" data-valor="b" aria-pressed="false">Paleta B</button>
+        </div>
+        <div class="m-toggle-grupo" role="group" aria-label="Tipografía">
+          <button type="button" class="m-toggle-btn is-activo" data-toggle="tipografia" data-valor="1" aria-pressed="true">Tipografía 1</button>
+          <button type="button" class="m-toggle-btn" data-toggle="tipografia" data-valor="2" aria-pressed="false">Tipografía 2</button>
+        </div>
+      </div>
+
+      <p class="telefono-label"><strong>Botánica</strong><span class="telefono-label-estado">Paleta A · Tipografía 1</span></p>
+    </div>
+
+    <!-- ============ 3. RÚSTICO ============ -->
+    <div class="telefono-wrap">
+      <div class="telefono-escala">
+      <div class="telefono-frame" tabindex="-1">
+        <div class="btn btn-accion"></div>
+        <div class="btn btn-vol-up"></div>
+        <div class="btn btn-vol-down"></div>
+        <div class="btn btn-power"></div>
+        <div class="telefono-screen linea-rustico paleta-a tipografia-1">
+          <div class="telefono-island"></div>
+          <div class="telefono-home"></div>
+
+          <section class="m-hero">
+            <div class="m-hero-foto-cont">
+              <svg class="m-pampas" viewBox="0 0 60 90">
+                <line x1="30" y1="90" x2="30" y2="30" stroke="currentColor" stroke-width="2"/>
+                <ellipse cx="18" cy="26" rx="7" ry="16" fill="currentColor" opacity=".55" transform="rotate(-18 18 26)"/>
+                <ellipse cx="30" cy="18" rx="7" ry="18" fill="currentColor" opacity=".65" />
+                <ellipse cx="42" cy="26" rx="7" ry="16" fill="currentColor" opacity=".55" transform="rotate(18 42 26)"/>
+              </svg>
+              <div class="m-hero-foto"><img src="assets/img/mockups/rustico/inicio.jpg" alt=""></div>
+              <div class="m-fleco">
+                <span style="height:12px"></span><span style="height:18px"></span><span style="height:10px"></span><span style="height:20px"></span><span style="height:14px"></span><span style="height:22px"></span><span style="height:11px"></span><span style="height:17px"></span>
+              </div>
+            </div>
+            <div class="m-hero-texto">
+              <p class="m-anuncio">¡Nos casamos!</p>
+              <p class="m-nombres">Martina &amp; Franco</p>
+              <p class="m-fecha-mini">Sábado 5 · Septiembre · 2026</p>
+            </div>
+          </section>
+
+          <section class="m-countdown" data-fecha="2026-09-05T18:00:00">
+            <div class="u">
+              <span class="n">115</span>
+              <svg class="m-subrayado" viewBox="0 0 40 8" aria-hidden="true"><path d="M2 5 Q 12 2, 20 4.5 T 38 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="l">días</span>
+            </div>
+            <div class="u">
+              <span class="n">08</span>
+              <svg class="m-subrayado" viewBox="0 0 40 8" aria-hidden="true"><path d="M2 4 Q 10 6, 19 3 T 38 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="l">hs</span>
+            </div>
+            <div class="u">
+              <span class="n">45</span>
+              <svg class="m-subrayado" viewBox="0 0 40 8" aria-hidden="true"><path d="M2 3.5 Q 14 6, 22 3 T 38 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="l">min</span>
+            </div>
+          </section>
+
+          <section class="m-dresscode">
+            <p class="m-seccion-kicker">Dress code</p>
+            <p class="m-dresscode-texto">Elegante de campo — colores tierra</p>
+            <span class="m-swatch" aria-hidden="true"></span>
+          </section>
+
+          <section class="m-galeria">
+            <div class="f f1"><img src="assets/img/mockups/rustico/galeria-2.jpg" alt=""></div>
+            <div class="f f2"><img src="assets/img/mockups/rustico/galeria-1.jpg" alt=""></div>
+            <div class="f f3"><img src="assets/img/mockups/rustico/galeria-3.jpg" alt=""></div>
+            <div class="f f4"><img src="assets/img/mockups/rustico/galeria-4.jpg" alt=""></div>
+          </section>
+
+        </div>
+      </div>
+      </div>
+
+      <div class="m-toggles">
+        <div class="m-toggle-grupo" role="group" aria-label="Paleta">
+          <button type="button" class="m-toggle-btn is-activo" data-toggle="paleta" data-valor="a" aria-pressed="true">Paleta A</button>
+          <button type="button" class="m-toggle-btn" data-toggle="paleta" data-valor="b" aria-pressed="false">Paleta B</button>
+        </div>
+        <div class="m-toggle-grupo" role="group" aria-label="Tipografía">
+          <button type="button" class="m-toggle-btn is-activo" data-toggle="tipografia" data-valor="1" aria-pressed="true">Tipografía 1</button>
+          <button type="button" class="m-toggle-btn" data-toggle="tipografia" data-valor="2" aria-pressed="false">Tipografía 2</button>
+        </div>
+      </div>
+
+      <p class="telefono-label"><strong>Rústico</strong><span class="telefono-label-estado">Paleta A · Tipografía 1</span></p>
+    </div>
+
+    <!-- ============ 4. MINIMALISTA ============ -->
+    <div class="telefono-wrap">
+      <div class="telefono-escala">
+      <div class="telefono-frame" tabindex="-1">
+        <div class="btn btn-accion"></div>
+        <div class="btn btn-vol-up"></div>
+        <div class="btn btn-vol-down"></div>
+        <div class="btn btn-power"></div>
+        <div class="telefono-screen linea-minimalista paleta-a tipografia-1">
+          <div class="telefono-island"></div>
+          <div class="telefono-home"></div>
+
+          <section class="m-hero">
+            <div class="m-hero-foto-cont">
+              <div class="m-hero-foto"><img src="assets/img/mockups/minimalista/inicio.jpg" alt=""></div>
+            </div>
+            <div class="m-hero-texto">
+              <p class="m-anuncio">Nos casamos</p>
+              <p class="m-nombres">Nicolás &amp; Bruno</p>
+              <p class="m-fecha-mini">28 · 05 · 2027</p>
+            </div>
+          </section>
+
+          <section class="m-countdown" data-fecha="2027-05-28T18:00:00">
+            <div class="u"><span class="n">115</span><span class="l">días</span></div>
+            <div class="u"><span class="n">08</span><span class="l">hs</span></div>
+            <div class="u"><span class="n">45</span><span class="l">min</span></div>
+          </section>
+
+          <section class="m-regalos">
+            <p class="m-seccion-kicker">Tarjeta</p>
+            <p class="m-regalos-texto">Alias: novios.mp</p>
+            <span class="m-btn-fantasma">Copiar</span>
+          </section>
+
+          <section class="m-galeria">
+            <div class="f"><img src="assets/img/mockups/minimalista/galeria-1.jpg" alt=""></div>
+            <div class="f"><img src="assets/img/mockups/minimalista/galeria-2.jpg" alt=""></div>
+            <div class="f"><img src="assets/img/mockups/minimalista/galeria-3.jpg" alt=""></div>
+          </section>
+
+        </div>
+      </div>
+      </div>
+
+      <div class="m-toggles">
+        <div class="m-toggle-grupo" role="group" aria-label="Paleta">
+          <button type="button" class="m-toggle-btn is-activo" data-toggle="paleta" data-valor="a" aria-pressed="true">Paleta A</button>
+          <button type="button" class="m-toggle-btn" data-toggle="paleta" data-valor="b" aria-pressed="false">Paleta B</button>
+        </div>
+        <div class="m-toggle-grupo" role="group" aria-label="Tipografía">
+          <button type="button" class="m-toggle-btn is-activo" data-toggle="tipografia" data-valor="1" aria-pressed="true">Tipografía 1</button>
+          <button type="button" class="m-toggle-btn" data-toggle="tipografia" data-valor="2" aria-pressed="false">Tipografía 2</button>
+        </div>
+      </div>
+
+      <p class="telefono-label"><strong>Minimalista</strong><span class="telefono-label-estado">Paleta A · Tipografía 1</span></p>
+    </div>
+
+  </div>
+
+  <div class="linea-modal" id="linea-modal" role="dialog" aria-modal="true" aria-labelledby="linea-modal-titulo" tabindex="-1" hidden>
+    <div class="linea-modal-backdrop"></div>
+
+    <button type="button" class="linea-modal-flecha linea-modal-flecha--prev" aria-label="Línea anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <div class="linea-modal-dialog">
+      <button type="button" class="linea-modal-cerrar" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <h2 class="linea-modal-titulo" id="linea-modal-titulo"></h2>
+
+      <div class="linea-modal-telefono"></div>
+
+      <div class="linea-modal-toggles"></div>
+    </div>
+
+    <button type="button" class="linea-modal-flecha linea-modal-flecha--next" aria-label="Línea siguiente">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  </section>
+
+  <div class="decidata-separador" aria-hidden="true">
+    <svg class="decidata-sprig" viewBox="0 0 60 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <path d="M30 68 C 28 50, 22 40, 26 26"/>
+      <path d="M26 26 C 20 22, 14 24, 10 18"/>
+      <path d="M26 26 C 30 20, 36 20, 38 14"/>
+      <circle cx="8" cy="15" r="2"/><circle cx="13" cy="12" r="1.6"/><circle cx="10" cy="20" r="1.6"/>
+      <circle cx="39" cy="11" r="2"/><circle cx="34" cy="10" r="1.6"/><circle cx="37" cy="16" r="1.6"/>
+    </svg>
+  </div>
+
+  <section class="funcionalidades" id="funcionalidades" aria-label="Funcionalidades disponibles">
+    <div class="funcionalidades-intro">
+      <h2>Todo lo que puede tener tu invitación</h2>
+      <p>Un menú de funciones reales, disponibles según el plan que elijas — nada de esto es una promesa vacía.</p>
+    </div>
+
+    <div class="funcionalidades-grid">
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 40 C10 30 6 20 12 14 C17 9 24 12 24 18 C24 12 31 9 36 14 C42 20 38 30 24 40 Z"/><path d="M17 23 l5 5 l9 -10"/></svg>
+        <h3 class="funcionalidad-titulo">Confirmá tu asistencia</h3>
+        <p class="funcionalidad-bajada">Formulario propio, sin depender de otra app.</p>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 15 V24 L31 29"/></svg>
+        <h3 class="funcionalidad-titulo">Cuenta regresiva</h3>
+        <p class="funcionalidad-bajada">Días, horas y minutos hasta el gran día.</p>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 6 C14 6 8 14 8 22 C8 32 24 42 24 42 C24 42 40 32 40 22 C40 14 34 6 24 6 Z"/><circle cx="24" cy="21" r="5"/></svg>
+        <h3 class="funcionalidad-titulo">Cómo llegar</h3>
+        <p class="funcionalidad-bajada">Botón directo a Google Maps por ubicación.</p>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><circle cx="16" cy="34" r="5"/><circle cx="34" cy="30" r="5"/><path d="M21 34 V12 L39 8 V26"/></svg>
+        <h3 class="funcionalidad-titulo">Tu playlist</h3>
+        <p class="funcionalidad-bajada">La canción o playlist que quieran compartir.</p>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><rect x="8" y="12" width="24" height="24" rx="3" transform="rotate(-6 20 24)"/><rect x="14" y="10" width="26" height="26" rx="3"/></svg>
+        <h3 class="funcionalidad-titulo">Galería de fotos</h3>
+        <p class="funcionalidad-bajada">Con lightbox, en el orden que elijan.</p>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><rect x="10" y="20" width="28" height="20" rx="2"/><path d="M10 28 H38"/><path d="M24 20 V40"/><path d="M18 20 C14 12 20 6 24 12 C28 6 34 12 30 20 Z"/></svg>
+        <h3 class="funcionalidad-titulo">Regalos</h3>
+        <p class="funcionalidad-bajada">Alias con botón copiar, o mesa de regalos externa.</p>
+        <span class="funcionalidad-alcance">Pro en adelante</span>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="10" r="3"/><path d="M24 13 V17"/><path d="M6 32 L24 17 L42 32 L36 36 H12 Z"/></svg>
+        <h3 class="funcionalidad-titulo">Dress code</h3>
+        <p class="funcionalidad-bajada">Con swatch de color si el evento tiene uno reservado.</p>
+        <span class="funcionalidad-alcance">Pro en adelante</span>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><path d="M24 14 C20 10 12 10 8 12 V36 C12 34 20 34 24 38 C28 34 36 34 40 36 V12 C36 10 28 10 24 14 Z"/><path d="M24 14 V38"/></svg>
+        <h3 class="funcionalidad-titulo">Nuestra historia</h3>
+        <p class="funcionalidad-bajada">Un timeline corto de la pareja, si quieren contarlo.</p>
+        <span class="funcionalidad-alcance">A la carta</span>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><path d="M8 12 H40 V32 H22 L14 40 V32 H8 Z"/><path d="M20 20 C20 15 28 15 28 20 C28 23 24 23 24 27"/><circle cx="24" cy="30.5" r="0.9" fill="currentColor"/></svg>
+        <h3 class="funcionalidad-titulo">Preguntas frecuentes</h3>
+        <p class="funcionalidad-bajada">Transporte, alojamiento, horarios, todo en un lugar.</p>
+        <span class="funcionalidad-alcance">A la carta</span>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M8 24 H40"/><path d="M24 8 C30 14 30 34 24 40 C18 34 18 14 24 8 Z"/></svg>
+        <h3 class="funcionalidad-titulo">Multi-idioma</h3>
+        <p class="funcionalidad-bajada">Para invitados que no hablan español.</p>
+        <span class="funcionalidad-alcance">Full Personalización</span>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+      <article class="funcionalidad-card">
+        <svg class="icono-funcionalidad" aria-hidden="true" viewBox="0 0 48 48"><path d="M18 8 L14 40 M34 8 L30 40 M8 18 H40 M6 30 H38"/></svg>
+        <h3 class="funcionalidad-titulo">Hashtag del evento</h3>
+        <p class="funcionalidad-bajada">Para juntar las fotos que suban los invitados.</p>
+        <span class="funcionalidad-alcance">A la carta</span>
+        <svg class="mini-flourish" aria-hidden="true" viewBox="0 0 14 16"><circle cx="2" cy="2" r="1.6"/><circle cx="6" cy="0" r="1.3"/><circle cx="4" cy="5" r="1.1"/><path d="M2 2 C -1 5, -2 8, -1 11" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="decidata-separador" aria-hidden="true">
+    <svg class="decidata-sprig" viewBox="0 0 60 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <path d="M30 68 C 28 50, 22 40, 26 26"/>
+      <path d="M26 26 C 20 22, 14 24, 10 18"/>
+      <path d="M26 26 C 30 20, 36 20, 38 14"/>
+      <circle cx="8" cy="15" r="2"/><circle cx="13" cy="12" r="1.6"/><circle cx="10" cy="20" r="1.6"/>
+      <circle cx="39" cy="11" r="2"/><circle cx="34" cy="10" r="1.6"/><circle cx="37" cy="16" r="1.6"/>
+    </svg>
+  </div>
+
+  <section class="planes" id="planes">
+    <div class="planes-intro">
+      <h2>Elegí tu plan</h2>
+      <p>Pago único, sin suscripción. Los cuatro incluyen landing mobile-first, fotos y datos del evento, ubicación con botón de Maps, galería con lightbox y footer.</p>
+    </div>
+
+    <div class="planes-grid">
+
+      <article class="plan-card">
+        <svg class="decidata-sprig" aria-hidden="true" viewBox="0 0 60 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <path d="M30 68 C 28 50, 22 40, 26 26"/>
+          <path d="M26 26 C 20 22, 14 24, 10 18"/>
+          <path d="M26 26 C 30 20, 36 20, 38 14"/>
+          <circle cx="8" cy="15" r="2"/><circle cx="13" cy="12" r="1.6"/><circle cx="10" cy="20" r="1.6"/>
+          <circle cx="39" cy="11" r="2"/><circle cx="34" cy="10" r="1.6"/><circle cx="37" cy="16" r="1.6"/>
+        </svg>
+        <h3 class="plan-nombre">Básica</h3>
+        <p class="plan-tagline">La invitación existe</p>
+        <p class="plan-precio"><span class="plan-precio-num">$50</span><span class="plan-precio-usd">USD</span></p>
+        <ul class="plan-incluye">
+          <li>Encabezado con logo</li>
+          <li>Anuncio y fecha destacada</li>
+          <li>Cuándo y dónde + botón Maps</li>
+          <li>Dress code (si aplica)</li>
+          <li>Consideraciones</li>
+          <li>Galería de fotos</li>
+        </ul>
+        <p class="plan-no-incluye">No incluye countdown, RSVP, música ni tarjeta/regalos.</p>
+        <div class="plan-meta">
+          <span>Entrega: 7 días hábiles</span>
+          <span>1 ronda de revisión</span>
+        </div>
+      </article>
+
+      <article class="plan-card plan-destacado">
+        <p class="plan-badge">El más elegido</p>
+        <svg class="decidata-sprig decidata-sprig--mirror" aria-hidden="true" viewBox="0 0 60 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <path d="M30 68 C 28 50, 22 40, 26 26"/>
+          <path d="M26 26 C 20 22, 14 24, 10 18"/>
+          <path d="M26 26 C 30 20, 36 20, 38 14"/>
+          <circle cx="8" cy="15" r="2"/><circle cx="13" cy="12" r="1.6"/><circle cx="10" cy="20" r="1.6"/>
+          <circle cx="39" cy="11" r="2"/><circle cx="34" cy="10" r="1.6"/><circle cx="37" cy="16" r="1.6"/>
+        </svg>
+        <h3 class="plan-nombre">Plus</h3>
+        <p class="plan-tagline">La invitación que hace algo</p>
+        <p class="plan-precio"><span class="plan-precio-num">$80</span><span class="plan-precio-usd">USD</span></p>
+        <ul class="plan-incluye">
+          <li class="plan-item-fuerte">Todo lo de Básica</li>
+          <li>Countdown en vivo (días, horas, min)</li>
+          <li>RSVP propio → Google Sheets</li>
+          <li>Música con botón de play</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Entrega: 7 días hábiles</span>
+          <span>2 rondas de revisión</span>
+        </div>
+      </article>
+
+      <article class="plan-card">
+        <svg class="decidata-sprig decidata-sprig--rotada" aria-hidden="true" viewBox="0 0 60 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <path d="M30 68 C 28 50, 22 40, 26 26"/>
+          <path d="M26 26 C 20 22, 14 24, 10 18"/>
+          <path d="M26 26 C 30 20, 36 20, 38 14"/>
+          <circle cx="8" cy="15" r="2"/><circle cx="13" cy="12" r="1.6"/><circle cx="10" cy="20" r="1.6"/>
+          <circle cx="39" cy="11" r="2"/><circle cx="34" cy="10" r="1.6"/><circle cx="37" cy="16" r="1.6"/>
+        </svg>
+        <h3 class="plan-nombre">Pro</h3>
+        <p class="plan-tagline">La experiencia completa</p>
+        <p class="plan-precio"><span class="plan-precio-num">$120</span><span class="plan-precio-usd">USD</span></p>
+        <ul class="plan-incluye">
+          <li class="plan-item-fuerte">Todo lo de Plus</li>
+          <li>Portada inmersiva tipo "sobre"</li>
+          <li>Regalos / tarjeta con alias y botón copiar</li>
+          <li>Multi-ubicación (ceremonia y fiesta)</li>
+          <li>Dress code con swatch de color</li>
+          <li>Animaciones reveal-on-scroll</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Entrega: 7 días hábiles</span>
+          <span>2 rondas de revisión</span>
+        </div>
+      </article>
+
+      <article class="plan-card plan-full">
+        <svg class="decidata-sprig decidata-sprig--mirror decidata-sprig--rotada" aria-hidden="true" viewBox="0 0 60 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <path d="M30 68 C 28 50, 22 40, 26 26"/>
+          <path d="M26 26 C 20 22, 14 24, 10 18"/>
+          <path d="M26 26 C 30 20, 36 20, 38 14"/>
+          <circle cx="8" cy="15" r="2"/><circle cx="13" cy="12" r="1.6"/><circle cx="10" cy="20" r="1.6"/>
+          <circle cx="39" cy="11" r="2"/><circle cx="34" cy="10" r="1.6"/><circle cx="37" cy="16" r="1.6"/>
+        </svg>
+        <h3 class="plan-nombre">Full Personalización</h3>
+        <p class="plan-tagline">Vos decís cómo</p>
+        <p class="plan-precio"><span class="plan-precio-num">$150</span><span class="plan-precio-usd">USD</span></p>
+        <ul class="plan-incluye">
+          <li class="plan-item-fuerte">Todo lo de Pro</li>
+          <li>Branding incluido (logo, paleta, tipografía)</li>
+          <li>Cualquier función a medida, sin checklist fijo</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Entrega: hasta 15 días hábiles</span>
+          <span>Rondas ilimitadas*</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="planes-addons">
+      <div class="addon">
+        <h4>+ Branding</h4>
+        <p>Logo en versión oscura y clara, tipografía y paleta de colores. Se suma a Básica, Plus o Pro (viene incluido en Full). Corre la entrega a 15 días hábiles.</p>
+        <span class="addon-precio">+ $50 USD</span>
+      </div>
+      <div class="addon">
+        <h4>+ Save the Date</h4>
+        <p>Pieza aparte en PNG único para compartir por WhatsApp, con la línea estética elegida — no es una landing. Se cotiza aparte.</p>
+      </div>
+    </div>
+
+    <p class="planes-nota">Precios provisorios en USD, pago único. La invitación queda activa hasta 1 mes después del evento; al cierre se entrega un PDF de recuerdo. *Rondas ilimitadas dentro del alcance acordado en el brief.</p>
+  </section>
+
+  <div class="decidata-separador" aria-hidden="true">
+    <svg class="decidata-sprig decidata-sprig--mirror" viewBox="0 0 60 70" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <path d="M30 68 C 28 50, 22 40, 26 26"/>
+      <path d="M26 26 C 20 22, 14 24, 10 18"/>
+      <path d="M26 26 C 30 20, 36 20, 38 14"/>
+      <circle cx="8" cy="15" r="2"/><circle cx="13" cy="12" r="1.6"/><circle cx="10" cy="20" r="1.6"/>
+      <circle cx="39" cy="11" r="2"/><circle cx="34" cy="10" r="1.6"/><circle cx="37" cy="16" r="1.6"/>
+    </svg>
+  </div>
+
+  <section class="contacto" id="contacto">
+    <div class="contacto-intro">
+      <h2>Contanos tu evento</h2>
+      <p>Escribinos por WhatsApp con la fecha, la línea estética y el plan que te interesan, y coordinamos ahí mismo.</p>
+    </div>
+
+    <a class="contacto-whatsapp" href="https://wa.me/5493525529966?text=Hola%2C%20quiero%20armar%20mi%20invitaci%C3%B3n%20digital" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.41-1.42a9.87 9.87 0 0 0 4.63 1.18h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.8 2.4a8.2 8.2 0 0 1 2.4 5.83c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24zm-4.5 4.72c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.68 2.68 4.15 3.66 2.05.82 2.47.65 2.92.61.44-.04 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.7-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47z"/></svg>
+      Escribinos por WhatsApp
+    </a>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-marca">
+      <img src="assets/logo/decidata-web-negro.png" alt="decidata" class="footer-logo">
+    </div>
+    <p>&copy; 2026 decidata. Todos los derechos reservados.</p>
+  </footer>
+
+  <a class="whatsapp-flotante" href="https://wa.me/5493525529966?text=Hola%2C%20quiero%20armar%20mi%20invitaci%C3%B3n%20digital" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.41-1.42a9.87 9.87 0 0 0 4.63 1.18h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.8 2.4a8.2 8.2 0 0 1 2.4 5.83c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.55 3.7-8.24 8.24-8.24zm-4.5 4.72c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.68 2.68 4.15 3.66 2.05.82 2.47.65 2.92.61.44-.04 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.7-1.65-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47z"/></svg>
+  </a>
+
+  <script src="js/armador.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>

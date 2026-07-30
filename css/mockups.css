@@ -1,0 +1,898 @@
+/* ==========================================================================
+   mockups.css — Fase 1 (mockups estáticos) + Fase 2 (expandir + toggles).
+   Cada línea define variables --_fondo/--_texto/--_acento*/--_t-* que
+   apuntan a Paleta A + Tipografía 1 por default; las clases .paleta-b y
+   .tipografia-2 (agregadas por js/armador.js) las redirigen sin tocar el
+   resto de las reglas visuales de esa línea.
+   Fotos: sin assets reales cargados todavía → placeholders con gradientes
+   armados a partir de los tokens de cada paleta (css/base.css), no HEX sueltos.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #e9e6df;
+  font-family: 'Jost', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding: 40px 16px 64px;
+}
+
+.catalogo-intro {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+  color: #4a4842;
+}
+.catalogo-intro h1 {
+  font-family: var(--font-decidata);
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 8px;
+}
+.catalogo-intro p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.como-funciona {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+  margin: -32px auto 56px;
+  padding: 32px 28px;
+  background: #fffdfa;
+  border-radius: 20px;
+  box-shadow:
+    0 28px 54px -26px rgba(0, 0, 0, 0.22),
+    0 2px 10px rgba(0, 0, 0, 0.05);
+}
+@media (min-width: 640px) {
+  .como-funciona { margin: -64px auto 72px; padding: 36px 40px; }
+}
+.como-funciona-kicker {
+  text-align: center;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b08d4f;
+  margin: 0 0 20px;
+}
+.como-funciona-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  .como-funciona-lista { flex-direction: row; justify-content: center; gap: 0; }
+}
+.como-funciona-lista li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.como-funciona-lista li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+@media (min-width: 640px) {
+  .como-funciona-lista li {
+    flex: 1;
+    position: relative;
+    padding: 0 24px;
+    border-bottom: none;
+  }
+  .como-funciona-lista li:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 34px;
+    background: rgba(0, 0, 0, 0.08);
+  }
+}
+.como-funciona-num {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2b2a28;
+  color: #f7f3ec;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.como-funciona-lista p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #2b2a28;
+  font-weight: 500;
+}
+
+.catalogo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 56px;
+  max-width: 1280px;
+  margin: 0 auto;
+  justify-items: center;
+}
+@media (min-width: 860px) {
+  .catalogo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1280px) {
+  .catalogo-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- Marco de teléfono ---------- */
+
+.telefono-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Envoltorio que reserva el espacio de layout ya escalado — .telefono-frame
+   mantiene sus medidas reales (280×608) y se reduce visualmente con
+   transform: scale(), así todo el contenido interno (fuentes, íconos,
+   botones físicos) se achica proporcional y nada queda desalineado. */
+.telefono-escala {
+  position: relative;
+  width: calc(280px * var(--tf-escala, 1));
+  height: calc(608px * var(--tf-escala, 1));
+}
+
+.telefono-frame {
+  width: 280px;
+  height: 608px;
+  padding: 7px;
+  border-radius: 58px;
+  background: linear-gradient(165deg, #47474a 0%, #232325 55%, #131314 100%);
+  box-shadow:
+    0 26px 50px -20px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 3px 1px rgba(0, 0, 0, 0.6);
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scale(var(--tf-escala, 1));
+  transform-origin: top left;
+  cursor: pointer;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.telefono-frame:hover { transform: translateY(-3px) scale(var(--tf-escala, 1)); }
+
+/* Grilla: miniaturas más chicas desde tablet — en mobile (1 columna) se
+   mantiene el tamaño original, ya eran chicas de por sí. */
+@media (min-width: 860px) {
+  .catalogo-grid .telefono-escala { --tf-escala: 0.74; }
+}
+
+/* botones físicos — apenas asoman del borde, look titanio */
+.telefono-frame .btn {
+  position: absolute;
+  background: linear-gradient(180deg, #59595c, #1c1c1e);
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.btn-accion { left: -2px; top: 118px; width: 3px; height: 24px; border-radius: 2px 0 0 2px; }
+.btn-vol-up { left: -2px; top: 166px; width: 3px; height: 40px; border-radius: 2px 0 0 2px; }
+.btn-vol-down { left: -2px; top: 214px; width: 3px; height: 40px; border-radius: 2px 0 0 2px; }
+.btn-power { right: -2px; top: 172px; width: 3px; height: 64px; border-radius: 0 2px 2px 0; }
+
+.telefono-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 51px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  position: relative;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.telefono-screen::-webkit-scrollbar { display: none; }
+
+/* Dynamic Island — flota sobre el contenido, no es parte del bisel */
+.telefono-island {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 26px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* home indicator */
+.telefono-home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.telefono-label {
+  text-align: center;
+  color: #4a4842;
+}
+.telefono-label strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+.telefono-label span {
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  opacity: 0.65;
+}
+
+/* ---------- Fase 2: toggles paleta/tipografía (viven en el modal) ---------- */
+
+.telefono-wrap {
+  position: relative;
+  z-index: 1;
+  transition: opacity .35s ease, transform .35s ease, translate 300ms ease-out;
+}
+.telefono-wrap.reveal-init {
+  opacity: 0;
+  translate: 0 12px;
+}
+.telefono-wrap.reveal-init.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Los toggles sólo se muestran montados dentro del modal — en la grilla
+   quedan ocultos, la miniatura es sólo "tocar para ver en grande". */
+.m-toggles {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.linea-modal-toggles .m-toggles { display: flex; }
+
+.m-toggle-grupo {
+  display: inline-flex;
+  gap: 6px;
+  border-radius: 999px;
+}
+/* Inactivo = ghost button (solo contorno, sin relleno); activo = fondo sólido
+   con el acento de la paleta activa + texto invertido. --_toggle-acento y
+   --_toggle-contraste los calcula armador.js por línea+paleta, porque los
+   toggles viven fuera del árbol de .telefono-screen (se montan en el modal). */
+.m-toggle-btn {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  padding: 6px 13px;
+  border: 1px solid var(--_toggle-acento, #4a4842);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--_toggle-acento, #4a4842);
+  opacity: 0.75;
+  cursor: pointer;
+  transition: background .2s ease, opacity .2s ease, color .2s ease, border-color .2s ease;
+}
+.m-toggle-btn:hover { opacity: 1; }
+.m-toggle-btn.is-activo {
+  background: var(--_toggle-acento, #2b2a28);
+  border-color: var(--_toggle-acento, #2b2a28);
+  color: var(--_toggle-contraste, #f7f3ec);
+  opacity: 1;
+}
+
+/* ---------- Fase 2b: modal centrado con flechas prev/next ---------- */
+
+body.linea-modal-abierto { overflow: hidden; }
+
+.linea-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.linea-modal[hidden] { display: none; }
+
+.linea-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 18, 15, 0.62);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.linea-modal.is-visible .linea-modal-backdrop { opacity: 1; }
+
+.linea-modal-dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(92vw, 380px);
+  max-height: 92vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 26px 22px 24px;
+  background: #fffdfa;
+  border-radius: 22px;
+  box-shadow: 0 40px 90px -24px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+.linea-modal.is-visible .linea-modal-dialog {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.linea-modal-titulo {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #2b2a28;
+  text-align: center;
+}
+
+.linea-modal-telefono {
+  display: flex;
+  justify-content: center;
+}
+.linea-modal-telefono .telefono-escala { --tf-escala: 1; }
+@media (max-height: 780px) {
+  .linea-modal-telefono .telefono-escala { --tf-escala: 0.85; }
+}
+@media (max-height: 680px) {
+  .linea-modal-telefono .telefono-escala { --tf-escala: 0.68; }
+}
+@media (max-width: 400px) {
+  .linea-modal-telefono .telefono-escala { --tf-escala: 0.74; }
+}
+@media (max-width: 400px) and (max-height: 700px) {
+  .linea-modal-telefono .telefono-escala { --tf-escala: 0.58; }
+}
+
+.linea-modal-toggles {
+  display: flex;
+  justify-content: center;
+}
+
+.linea-modal-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: #2b2a28;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.linea-modal-cerrar:hover { background: rgba(0, 0, 0, 0.12); }
+.linea-modal-cerrar svg { width: 16px; height: 16px; }
+
+.linea-modal-flecha {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1001;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2b2a28;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.linea-modal-flecha:hover { background: #fff; }
+.linea-modal-flecha svg { width: 20px; height: 20px; }
+.linea-modal-flecha--prev { left: 14px; }
+.linea-modal-flecha--next { right: 14px; }
+@media (min-width: 640px) {
+  .linea-modal-flecha--prev { left: 28px; }
+  .linea-modal-flecha--next { right: 28px; }
+}
+
+/* ---------- Bloques comunes: hero / countdown / galería ---------- */
+
+.m-hero {
+  position: relative;
+  padding: 44px 20px 22px;
+  text-align: center;
+}
+.m-hero-texto { margin-top: 18px; }
+.m-anuncio { font-size: 1.4rem; line-height: 1.15; margin: 0 0 4px; }
+.m-nombres { font-size: 1rem; margin: 0; }
+.m-fecha-mini {
+  margin: 12px 0 0;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.m-countdown {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px 20px 26px;
+}
+.m-countdown .u { text-align: center; }
+.m-countdown .n { font-size: 1.25rem; line-height: 1; display: block; }
+.m-countdown .l {
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-top: 3px;
+  display: block;
+}
+
+.m-galeria { padding: 0 20px 34px; }
+
+/* foto real: si hay <img> dentro del recorte, cubre el placeholder de gradiente */
+.m-hero-foto img,
+.m-galeria .f img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Secciones extra (una por línea, ver punto 4 de la ronda de
+   ajustes) — usan las variables --_acento/--_texto/--_t-texto ya resueltas
+   por la línea activa, así que no hace falta repetirlas por línea. ---------- */
+
+.m-seccion-kicker {
+  margin: 0 0 10px;
+  font-family: var(--_t-texto, inherit);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0.65;
+}
+
+.m-btn-fantasma {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 18px;
+  border: 1px solid var(--_acento, currentColor);
+  border-radius: 999px;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--_acento, currentColor);
+}
+
+.m-cuando-donde,
+.m-dresscode,
+.m-regalos,
+.m-rsvp {
+  padding: 0 20px 30px;
+  text-align: center;
+}
+
+.m-cuando-donde-lugar,
+.m-dresscode-texto,
+.m-regalos-texto {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.m-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-top: 12px;
+  border-radius: 50%;
+  background: var(--_acento-2, var(--_acento));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.m-rsvp-form { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.m-rsvp-campo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  padding: 9px 12px;
+  border: 1px solid var(--_acento, rgba(0, 0, 0, 0.15));
+  border-radius: 8px;
+  font-size: 0.68rem;
+  text-align: left;
+  opacity: 0.6;
+}
+.m-rsvp-opciones { display: flex; gap: 8px; }
+.m-rsvp-pill {
+  padding: 6px 12px;
+  border: 1px solid var(--_acento, currentColor);
+  border-radius: 999px;
+  font-size: 0.62rem;
+  opacity: 0.55;
+}
+.m-rsvp-pill.is-activo {
+  background: var(--_acento, currentColor);
+  color: var(--_fondo, #fff);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   1. CLÁSICO — Tratamiento A (arco) · Countdown minimalista · Galería G3
+   ========================================================================== */
+
+.linea-clasico {
+  --_fondo: var(--clasico-a-fondo);
+  --_texto: var(--clasico-a-texto);
+  --_acento: var(--clasico-a-acento);
+  --_acento-2: var(--clasico-a-acento-2);
+  --_t-display: var(--clasico-t1-display);
+  --_t-acento: var(--clasico-t1-acento);
+  --_t-texto: var(--clasico-t1-texto);
+  background: var(--_fondo);
+  color: var(--_texto);
+}
+.linea-clasico.paleta-b {
+  --_fondo: var(--clasico-b-fondo);
+  --_texto: var(--clasico-b-texto);
+  --_acento: var(--clasico-b-acento);
+  --_acento-2: var(--clasico-b-acento-2);
+}
+.linea-clasico.tipografia-2 {
+  --_t-display: var(--clasico-t2-display);
+  --_t-acento: var(--clasico-t2-display);
+  --_t-texto: var(--clasico-t2-texto);
+}
+
+.linea-clasico .m-anuncio { font-family: var(--_t-display); font-style: italic; }
+.linea-clasico .m-nombres { font-family: var(--_t-acento); font-size: 1.35rem; color: var(--_acento); }
+.linea-clasico .m-fecha-mini,
+.linea-clasico .m-countdown .l { font-family: var(--_t-texto); }
+.linea-clasico .m-countdown .n { font-family: var(--_t-display); }
+
+.linea-clasico .m-hero-foto-cont { position: relative; width: 72%; margin: 0 auto; }
+.linea-clasico .m-hero-borde {
+  position: absolute; inset: 0;
+  transform: translate(8px, 8px);
+  border: 1px solid var(--_acento);
+  border-radius: 120px 120px 10px 10px;
+  z-index: 1;
+}
+.linea-clasico .m-hero-foto {
+  aspect-ratio: 4 / 5;
+  border-radius: 120px 120px 10px 10px;
+  overflow: hidden;
+  position: relative; z-index: 2;
+  background: linear-gradient(160deg,
+    var(--_acento-2) 0%,
+    var(--_acento) 60%,
+    color-mix(in srgb, var(--_acento) 55%, black) 100%);
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.35);
+}
+
+.linea-clasico .m-countdown { gap: 0; }
+.linea-clasico .m-countdown .u { padding: 0 14px; }
+.linea-clasico .m-countdown .u + .u { border-left: 1px solid var(--_acento); }
+
+.linea-clasico .m-galeria {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+.linea-clasico .m-galeria .f { overflow: hidden; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.3); }
+.linea-clasico .m-galeria .lat {
+  aspect-ratio: 3 / 4.6;
+  border-radius: 8px;
+  background: linear-gradient(160deg, var(--_acento-2), var(--_acento));
+}
+.linea-clasico .m-galeria .cen {
+  aspect-ratio: 3 / 4.6;
+  border-radius: 999px 999px 8px 8px;
+  transform: translateY(-10px);
+  background: linear-gradient(160deg, var(--_acento), color-mix(in srgb, var(--_acento) 50%, black));
+}
+
+/* ==========================================================================
+   2. BOTÁNICA — Tratamiento E (banner floral ancho completo) · Countdown con cajas + flor · Galería G1
+   ========================================================================== */
+
+.linea-botanica {
+  --_fondo: var(--botanica-a-fondo);
+  --_texto: var(--botanica-a-texto);
+  --_acento: var(--botanica-a-acento);
+  --_acento-2: var(--botanica-a-acento-2);
+  --_acento-3: var(--botanica-a-acento-3);
+  --_t-display: var(--botanica-t1-display);
+  --_t-apoyo: var(--botanica-t1-apoyo);
+  --_t-texto: var(--botanica-t1-texto);
+  background: var(--_fondo);
+  color: var(--_texto);
+}
+.linea-botanica.paleta-b {
+  --_fondo: var(--botanica-b-fondo);
+  --_texto: var(--botanica-b-texto);
+  --_acento: var(--botanica-b-acento);
+  --_acento-2: var(--botanica-b-acento-2);
+  --_acento-3: var(--botanica-b-acento-3);
+}
+.linea-botanica.tipografia-2 {
+  --_t-display: var(--botanica-t2-display);
+  --_t-apoyo: var(--botanica-t2-display);
+  --_t-texto: var(--botanica-t2-texto);
+}
+
+.linea-botanica .m-anuncio { font-family: var(--_t-display); font-size: 1.7rem; color: var(--_acento); }
+.linea-botanica .m-fecha-mini,
+.linea-botanica .m-countdown .l { font-family: var(--_t-texto); }
+.linea-botanica .m-countdown .n { font-family: var(--_t-apoyo); color: var(--_acento); }
+
+/* Botánica es la única línea con Tratamiento E "sin foto de cliente": el
+   banner de ancho completo lleva fondo ilustrado (eucalipto) + nombres +
+   monograma en vez de la foto real. Si otra línea suma este tratamiento más
+   adelante, esa sí lleva foto — esta variante es la excepción, no la regla. */
+.linea-botanica .m-hero { padding: 0 0 22px; }
+.linea-botanica .m-hero-fondo-botanico {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(155deg,
+    var(--_acento-2) 0%,
+    var(--_acento) 55%,
+    color-mix(in srgb, var(--_acento) 55%, black) 100%);
+}
+.linea-botanica .m-eucalipto-completo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.linea-botanica .m-nombres-grandes {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 26px;
+  text-align: center;
+  font-family: var(--_t-apoyo);
+  font-style: italic;
+  font-size: 1.65rem;
+  line-height: 1.25;
+  color: var(--_fondo);
+}
+.linea-botanica .m-hero-texto { margin: 18px 20px 0; }
+
+.linea-botanica .m-monograma-cont {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.linea-botanica .m-monograma {
+  margin: 0;
+  font-family: var(--_t-apoyo);
+  font-style: italic;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: var(--_acento);
+}
+.linea-botanica .m-anillos-icono {
+  width: 20px;
+  height: 10px;
+  color: var(--_acento);
+  opacity: 0.85;
+}
+
+.linea-botanica .m-countdown .u {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  padding: 10px 14px 8px;
+  box-shadow: 0 4px 14px -8px rgba(0, 0, 0, 0.25);
+}
+.linea-botanica .m-countdown .icono-flor { display: block; margin: 0 auto 4px; width: 11px; height: 11px; opacity: 0.8; }
+
+.linea-botanica .m-galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.linea-botanica .m-galeria .col { display: flex; flex-direction: column; gap: 10px; }
+.linea-botanica .m-galeria .col-2 { margin-top: 24px; }
+.linea-botanica .m-galeria .f { border-radius: 8px; overflow: hidden; box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.25); }
+.linea-botanica .m-galeria .r45 {
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(155deg, var(--_acento-2), var(--_acento));
+}
+.linea-botanica .m-galeria .r11 {
+  aspect-ratio: 1;
+  background: linear-gradient(155deg, var(--_acento-3), var(--_acento-2));
+}
+
+/* ==========================================================================
+   3. RÚSTICO — Tratamiento D (blob + fleco + pampas) · Countdown asimétrico · Galería G4
+   ========================================================================== */
+
+.linea-rustico {
+  --_fondo: var(--rustico-a-fondo);
+  --_texto: var(--rustico-a-texto);
+  --_acento: var(--rustico-a-acento);
+  --_acento-2: var(--rustico-a-acento-2);
+  --_acento-3: var(--rustico-a-acento-3);
+  --_t-display: var(--rustico-t1-display);
+  --_t-texto: var(--rustico-t1-texto);
+  background: var(--_fondo);
+  color: var(--_texto);
+}
+.linea-rustico.paleta-b {
+  --_fondo: var(--rustico-b-fondo);
+  --_texto: var(--rustico-b-texto);
+  --_acento: var(--rustico-b-acento);
+  --_acento-2: var(--rustico-b-acento-2);
+  --_acento-3: var(--rustico-b-acento-3);
+}
+.linea-rustico.tipografia-2 {
+  --_t-display: var(--rustico-t2-display);
+  --_t-texto: var(--rustico-t2-texto);
+}
+
+.linea-rustico .m-anuncio { font-family: var(--_t-display); font-weight: 600; font-size: 1.7rem; color: var(--_acento); }
+.linea-rustico .m-nombres { font-family: var(--_t-texto); font-style: italic; }
+.linea-rustico .m-fecha-mini,
+.linea-rustico .m-countdown .l { font-family: var(--_t-texto); }
+.linea-rustico .m-countdown .n { font-family: var(--_t-texto); }
+
+.linea-rustico .m-hero-foto-cont { position: relative; width: 66%; margin: 0 auto; padding-top: 16px; }
+.linea-rustico .m-pampas { position: absolute; top: 0; right: 6px; width: 42px; z-index: 3; }
+.linea-rustico .m-hero-foto {
+  aspect-ratio: 4 / 5;
+  border-radius: 63% 37% 54% 46% / 45% 48% 52% 55%;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(160deg,
+    var(--_acento-2) 0%,
+    var(--_acento) 55%,
+    var(--_acento-3) 100%);
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.3);
+}
+.linea-rustico .m-fleco { display: flex; justify-content: center; gap: 4px; margin-top: -2px; }
+.linea-rustico .m-fleco span { width: 2px; background: var(--_acento-3); border-radius: 2px; opacity: 0.75; }
+
+/* Sin caja de fondo — "libre" es la idea de esta línea, nada contenido en un
+   recuadro. Cada número lleva un subrayado fino e irregular (trazo a mano,
+   no una línea recta) en el acento de la paleta activa. */
+.linea-rustico .m-countdown .u { padding: 0 14px; }
+.linea-rustico .m-subrayado {
+  display: block;
+  width: 34px;
+  height: 8px;
+  margin: 3px auto 2px;
+  color: var(--_acento);
+}
+
+.linea-rustico .m-galeria { position: relative; height: 260px; }
+.linea-rustico .m-galeria .f {
+  position: absolute;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.3);
+}
+.linea-rustico .m-galeria .f1 {
+  top: 0; left: 2%; width: 46%; aspect-ratio: 4 / 5; transform: rotate(-5deg); z-index: 2;
+  background: linear-gradient(160deg, var(--_acento-2), var(--_acento));
+}
+.linea-rustico .m-galeria .f2 {
+  top: 14px; right: 0; width: 42%; aspect-ratio: 1; transform: rotate(4deg); z-index: 1;
+  background: linear-gradient(160deg, var(--_acento-3), var(--_acento));
+}
+.linea-rustico .m-galeria .f3 {
+  bottom: 0; left: 18%; width: 40%; aspect-ratio: 4 / 5; transform: rotate(3deg); z-index: 3;
+  background: linear-gradient(160deg, var(--_acento), var(--_acento-3));
+}
+.linea-rustico .m-galeria .f4 {
+  bottom: 8px; right: 4%; width: 34%; aspect-ratio: 1; transform: rotate(-4deg); z-index: 2;
+  background: linear-gradient(160deg, var(--_acento-2), var(--_acento-3));
+}
+
+/* ==========================================================================
+   4. MINIMALISTA — Tratamiento B (full-bleed) · Countdown pastel · Galería G2
+   ========================================================================== */
+
+.linea-minimalista {
+  --_fondo: var(--minimalista-a-fondo);
+  --_texto: var(--minimalista-a-texto);
+  --_acento: var(--minimalista-a-acento);
+  --_t-display: var(--minimalista-t1-display);
+  --_t-texto: var(--minimalista-t1-texto);
+  background: var(--_fondo);
+  color: var(--_texto);
+}
+.linea-minimalista.paleta-b {
+  --_fondo: var(--minimalista-b-fondo);
+  --_texto: var(--minimalista-b-texto);
+  --_acento: var(--minimalista-b-acento);
+}
+.linea-minimalista.tipografia-2 {
+  --_t-display: var(--minimalista-t2-display);
+  --_t-texto: var(--minimalista-t2-texto);
+}
+
+.linea-minimalista .m-hero { padding: 0 0 22px; text-align: left; }
+.linea-minimalista .m-hero-foto-cont { width: 100%; }
+.linea-minimalista .m-hero-foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(100deg, var(--_fondo) 0%, var(--_acento) 100%);
+}
+.linea-minimalista .m-hero-texto { margin: 18px 20px 0; }
+.linea-minimalista .m-anuncio { font-family: var(--_t-display); font-style: italic; font-weight: 300; }
+.linea-minimalista .m-nombres { font-family: var(--_t-display); font-style: italic; }
+.linea-minimalista .m-fecha-mini,
+.linea-minimalista .m-countdown .l { font-family: var(--_t-texto); }
+.linea-minimalista .m-countdown .n { font-family: var(--_t-display); }
+
+.linea-minimalista .m-countdown .u {
+  background: color-mix(in srgb, var(--_acento) 32%, transparent);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.linea-minimalista .m-galeria {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.linea-minimalista .m-galeria::-webkit-scrollbar { display: none; }
+.linea-minimalista .m-galeria .f {
+  flex: 0 0 68%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  scroll-snap-align: center;
+  background: linear-gradient(100deg, var(--_fondo), var(--_acento));
+}

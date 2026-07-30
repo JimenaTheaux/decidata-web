@@ -1,0 +1,265 @@
+/* ==========================================================================
+   header.css — Fase 4: header sticky + nav por anclas + dropdown "Líneas" +
+   hero. Anclas con scroll-margin-top para que el header sticky no las tape.
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --header-h: 64px;
+}
+
+#inicio, #como-funciona, #lineas, #planes, #contacto,
+.telefono-wrap {
+  scroll-margin-top: var(--header-h);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: rgba(247, 243, 236, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 20px -16px rgba(0, 0, 0, 0);
+  transition: box-shadow 200ms ease;
+}
+.site-header.con-sombra {
+  box-shadow: 0 8px 20px -16px rgba(0, 0, 0, 0.35);
+}
+.site-header-inner {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.site-logo { display: flex; align-items: center; }
+.site-logo img { height: 40px; display: block; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #2b2a28;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.site-nav a,
+.nav-dropdown-btn {
+  font-family: var(--font-decidata);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #2b2a28;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.site-nav a:hover,
+.nav-dropdown-btn:hover { opacity: 0.65; }
+
+/* ---------- Dropdown "Líneas" ---------- */
+
+.nav-dropdown { position: relative; }
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffdfa;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.25);
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+.nav-dropdown.is-abierto .nav-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+}
+.nav-dropdown-menu a {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.82rem;
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: block;
+}
+.nav-dropdown-menu a:hover { background: rgba(0, 0, 0, 0.05); opacity: 1; }
+
+/* ---------- Nav mobile ---------- */
+
+@media (max-width: 780px) {
+  .nav-toggle { display: flex; }
+
+  .site-nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    background: #f7f3ec;
+    box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+  .site-header.nav-abierto .site-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 20px;
+  }
+  .site-nav ul > li { border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+  .site-nav ul > li > a,
+  .nav-dropdown-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 0;
+  }
+  .site-nav .nav-dropdown-menu {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    background: none;
+    padding: 0 0 8px 12px;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .site-nav .nav-dropdown.is-abierto .nav-dropdown-menu { display: flex; }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  overflow: hidden;
+}
+.hero-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(165deg, rgba(43, 42, 40, 0.25) 0%, rgba(58, 53, 47, 0.15) 55%, rgba(74, 60, 46, 0.35) 100%),
+    url('../assets/img/hero.jpg');
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+}
+.hero-fondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.35);
+}
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  color: #f7f3ec;
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin: 0 0 14px;
+}
+.hero-kicker-flor {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
+}
+.hero-kicker-flor--mirror { transform: scaleX(-1); }
+.hero h1 {
+  font-family: var(--font-decidata);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+.hero-bajada {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  margin: 0 0 32px;
+}
+.hero-cta {
+  display: inline-block;
+  padding: 14px 34px;
+  border-radius: 999px;
+  background: #f7f3ec;
+  color: #2b2a28;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.hero-cta:hover { opacity: 0.85; }
+.hero-cta:active { transform: scale(0.97); }

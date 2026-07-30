@@ -1,0 +1,47 @@
+/* ==========================================================================
+   identidad.css — Identidad visual propia de decidata: motivo floral de
+   línea fina (monocromo, del logo) + separadores de sección. Distinto de
+   las 4 líneas estéticas de cliente (mockups.css) — nunca va ahí adentro.
+   Ver skill web-decidata-sitio → references/identidad-decidata.md.
+   ========================================================================== */
+
+.decidata-sprig {
+  width: 39px; /* ~1.5x del tamaño original (26px) — moderado, sigue siendo un acento */
+  height: auto;
+  color: #262626;
+  opacity: 0.3;
+  display: block;
+  pointer-events: none;
+}
+.decidata-sprig--mirror { transform: scaleX(-1); }
+.decidata-sprig--rotada { transform: rotate(14deg); }
+.decidata-sprig--mirror.decidata-sprig--rotada { transform: scaleX(-1) rotate(14deg); }
+
+/* ---------- Esquina en cards de planes (1 sprig por card, no 4) ---------- */
+.plan-card .decidata-sprig {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 30px;
+  opacity: 0.22;
+}
+
+/* ---------- Separador entre secciones ---------- */
+.decidata-separador {
+  display: flex;
+  justify-content: center;
+  margin: 48px auto;
+}
+.decidata-separador .decidata-sprig {
+  width: 45px;
+  opacity: 0.2;
+  transform: rotate(90deg);
+}
+
+/* ---------- Footer: logo solo (sin sprig al lado — ya lo trae el isotipo) ---------- */
+.footer-marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
