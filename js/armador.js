@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnCerrar = modal.querySelector('.linea-modal-cerrar');
   const btnPrev = modal.querySelector('.linea-modal-flecha--prev');
   const btnNext = modal.querySelector('.linea-modal-flecha--next');
+  const botonesNavMovil = modal.querySelectorAll('.linea-modal-flecha-movil');
 
   let indiceActivo = -1;
   let disparador = null;
@@ -167,7 +168,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function elementosFocables() {
-    return [btnPrev, ...montajeToggles.querySelectorAll('.m-toggle-btn'), btnCerrar, btnNext];
+    // offsetParent es null en elementos display:none — filtra automáticamente
+    // las flechas fijas (ocultas en mobile) o la nav móvil (oculta en desktop)
+    // según cuál esté realmente visible, sin depender de un breakpoint fijo acá.
+    return [btnPrev, ...montajeToggles.querySelectorAll('.m-toggle-btn'), btnCerrar, btnNext, ...botonesNavMovil]
+      .filter((el) => el && el.offsetParent !== null);
   }
 
   function alPresionarTecla(evento) {
@@ -202,4 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
   btnCerrar.addEventListener('click', cerrar);
   btnPrev.addEventListener('click', () => irA(-1));
   btnNext.addEventListener('click', () => irA(1));
+  botonesNavMovil.forEach((boton) => {
+    boton.addEventListener('click', () => irA(Number(boton.dataset.dir)));
+  });
 });

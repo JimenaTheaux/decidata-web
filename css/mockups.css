@@ -1,6 +1,6 @@
 /* ==========================================================================
    mockups.css — Fase 1 (mockups estáticos) + Fase 2 (expandir + toggles).
-   Cada línea define variables --_fondo/--_texto/--_acento*/--_t-* que
+   Cada línea define variables --_fondo/--_texto/--_acento* /--_t-* que
    apuntan a Paleta A + Tipografía 1 por default; las clases .paleta-b y
    .tipografia-2 (agregadas por js/armador.js) las redirigen sin tocar el
    resto de las reglas visuales de esa línea.
@@ -432,6 +432,38 @@ body.linea-modal-abierto { overflow: hidden; }
 @media (min-width: 640px) {
   .linea-modal-flecha--prev { left: 28px; }
   .linea-modal-flecha--next { right: 28px; }
+}
+
+/* Bajo los 640px el diálogo ocupa 92vw, así que las flechas fijas al
+   viewport quedan encimadas sobre la propia card (confirmado con
+   Playwright en 320–390px). En mobile se ocultan y se usa en su lugar
+   la barra .linea-modal-nav-movil, que vive adentro del diálogo y nunca
+   se superpone a nada. */
+.linea-modal-nav-movil { display: none; }
+@media (max-width: 640px) {
+  .linea-modal-flecha { display: none; }
+  .linea-modal-nav-movil {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 2px;
+  }
+  .linea-modal-flecha-movil {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 50%;
+    background: #fff;
+    color: #2b2a28;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .linea-modal-flecha-movil:hover { background: rgba(0, 0, 0, 0.05); }
+  .linea-modal-flecha-movil:active { transform: scale(0.94); }
+  .linea-modal-flecha-movil svg { width: 18px; height: 18px; }
 }
 
 /* ---------- Bloques comunes: hero / countdown / galería ---------- */

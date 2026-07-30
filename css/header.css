@@ -57,17 +57,22 @@ html {
   display: none;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 5px;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
   background: none;
   cursor: pointer;
 }
-.nav-toggle span {
+/* :not(.sr-only) evita que este selector (más específico que .sr-only) le
+   pise el width:1px al texto oculto "Abrir menú" — si lo hace, ese span
+   pasa a medir 100% del ancho del header y genera scroll horizontal en
+   toda la página en mobile (bug detectado con Playwright en 320–390px). */
+.nav-toggle span:not(.sr-only) {
   display: block;
-  width: 100%;
+  width: 22px;
   height: 2px;
   background: #2b2a28;
 }

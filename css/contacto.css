@@ -50,8 +50,8 @@
 /* Botón flotante — visible en toda la página, no solo en #contacto */
 .whatsapp-flotante {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: max(20px, calc(20px + env(safe-area-inset-right)));
+  bottom: max(20px, calc(20px + env(safe-area-inset-bottom)));
   z-index: 999;
   display: flex;
   align-items: center;
